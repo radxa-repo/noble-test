@@ -9,22 +9,19 @@ jobs:
       pages: "write"
     runs-on: "ubuntu-latest"
     steps:
-    - env:
-        SECRETS: "${{ toJSON(secrets) }}"
-      name: "Secret tests"
+    - name: "Secret tests"
       uses: "actions/github-script@v9"
       with:
         script: |
-          const secrets = JSON.parse(process.env.SECRETS);
-          if (secrets.RADXA_APT_KEY_2024 === undefined ||
-              secrets.GPG_KEY === undefined ||
-              secrets.RADXA_APT_KEY_2026 === undefined) {
+          if (${{ secrets.RADXA_APT_KEY_2024 == '' }} ||
+              ${{ secrets.GPG_KEY == '' }} ||
+              ${{ secrets.RADXA_APT_KEY_2026 == '' }}) {
               core.setFailed('Required secrets are unset!');
           }
     - name: "Checkout rsdk"
       uses: "actions/checkout@v7"
       with:
-        ref: "83cc4666b33ad0da94cc96a5630e8deaf117728d"
+        ref: "9ae63ed39c8b2c960cedfc6a32f61892ced9fa85"
         repository: "RadxaOS-SDK/rsdk"
     - name: "Checkout current repo"
       uses: "actions/checkout@v7"
